@@ -26,3 +26,11 @@ The root directory is / and the build command is empty because cf builds with Vi
 GitHub Actions runs separately. It checks the build, Playwright tests, code quality and workflow security.
 Pull requests also check Conventional Commits and titles. Use a branch for review before merging to main.
 For rollback, select the previous version under the Worker's Deployments tab and revert the change in Git.
+
+## Contributing and security
+
+See [Contributing](CONTRIBUTING.md) to submit a guide or fix. Follow the [security policy](SECURITY.md) to report vulnerabilities privately.
+
+## License
+
+[Apache License 2.0](LICENSE)
