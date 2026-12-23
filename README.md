@@ -10,7 +10,7 @@ See the [guide maintenance skill](.agents/skills/update-showcase/SKILL.md) to up
 ## Verify
 
 Run `npx playwright install chromium` once or set CHROMIUM_PATH to an installed executable.
-Run `npm test` to launch cf dev and test both viewport sizes. Stop any previous server on port 8765 first.
+Run `npm test` to launch the Vite server directly and test both viewport sizes. Stop any previous server on port 8765 first.
 Run `npm run build` to generate static assets and `npm run deploy -- --dry-run` to check the upload.
 
 ## Delivery

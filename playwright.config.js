@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:8765";
 export default defineConfig({
-  webServer: { command: "npm run dev", url: baseURL },
+  webServer: { command: "vite", url: baseURL },
   use: {
     baseURL,
     permissions: ["clipboard-read", "clipboard-write"],
