@@ -1,0 +1,1 @@
+{"name":"8beets-oss","main":"worker.mjs","compatibility_date":"2025-09-01","routes":[{"pattern":"oss.8beets.com","custom_domain":true}]}
