@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  quality:
+    name: Code quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check Conventional Commits
+        if: github.event_name == 'pull_request'
+        uses: 8beets/release-action/commits@82d7f757115fc3b6bfd0da785c8bda0ba9bb7a0e # v1.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Collect health and complexity
+        id: scans
+        if: ${{ !cancelled() }}
+        uses: 8beets/quality-report-action/kimun@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        with:
+          components: '[{"name":"Showcase","source":"src"}]'
+      - name: Evaluate quality
+        id: report
+        if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
+        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        with:
+          components: ${{ steps.scans.outputs.components }}
+          advisory-findings: 'true'
+          complexity-threshold: '15'
+          detail-limit: '50'
+          blocking: 'true'
+
+  quality-artifact:
+    name: Publish Code Quality artifact
+    needs: quality
+    if: >-
+      !cancelled() && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'renovate[bot]' && needs.quality.outputs.report != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Create or update report
+        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        with:
+          artifact: "true"
+          markdown: ${{ needs.quality.outputs.report }}

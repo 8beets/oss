@@ -1,13 +1,28 @@
 # 8beets open source
 
-[oss.8beets.com](https://oss.8beets.com) catalogs 8beets libraries and GitHub Actions. Edit the projects array in index.html to update the guides.
+[oss.8beets.com](https://oss.8beets.com) showcases 8beets libraries and GitHub Actions.
 
-## Preview
+## Develop
 
-Run `python3 -m http.server 8765 --bind 127.0.0.1` from this directory and open http://127.0.0.1:8765.
+Use the Node version in .nvmrc. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:8765.
+See the [guide maintenance skill](.agents/skills/update-showcase/SKILL.md) to update the catalog.
 
-With Python Playwright and Chromium at /usr/bin/chromium installed, run `python3 smoke.py` in another terminal while the server is running.
+## Verify
 
-## Deploy
+Run `npx playwright install chromium` once or set CHROMIUM_PATH to an installed executable.
+Run `npm test` to launch cf dev and test both viewport sizes. Stop any previous server on port 8765 first.
+Run `npm run build` to generate static assets and `npm run deploy -- --dry-run` to check the upload.
 
-Run `python3 build.py` to generate worker.mjs from index.html, then `npx wrangler deploy` with access to the 8beets Cloudflare account. This updates the production Worker.
+## Delivery
+
+Cloudflare Workers Builds connects this repository to the 8beets-oss Worker.
+The root directory is / and the build command is empty because cf builds with Vite during deployment.
+
+| Branch | Deploy command |
+| --- | --- |
+| main | `npx cf deploy` |
+| Other branches | `npx cf previews deploy` |
+
+GitHub Actions runs separately. It checks the build, Playwright tests, code quality and workflow security.
+Pull requests also check Conventional Commits and titles. Use a branch for review before merging to main.
+For rollback, select the previous version under the Worker's Deployments tab and revert the change in Git.

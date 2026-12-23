@@ -1,0 +1,32 @@
+# Audits the GitHub Actions workflows for security problems with zizmor (https://docs.zizmor.sh).
+# Findings print to the job log and as annotations; any finding fails the job.
+name: zizmor
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: zizmor-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  zizmor:
+    name: Audit GitHub Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # repository checkout
+      actions: read # online audits
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Audit workflows
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true

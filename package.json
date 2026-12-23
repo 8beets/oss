@@ -1,0 +1,19 @@
+{
+  "name": "8beets-oss",
+  "private": true,
+  "scripts": {
+    "prepare": "node .githooks/install.mjs",
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "preview": "cf previews deploy",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@playwright/test": "1.66.1",
+    "cf": "1.3.0",
+    "vite": "8.4.5"
+  },
+  "type": "module"
+}

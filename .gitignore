@@ -1,5 +1,6 @@
-/worker.mjs
-/.wrangler/
 /node_modules/
+/.cloudflare/
+/dist/
+/test-results/
 .env*
 .dev.vars*
