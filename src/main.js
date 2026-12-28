@@ -1,9 +1,10 @@
+import releases from "./releases.json";
+
 const projects = [
   {
     slug: "feedkit",
     name: "Feedkit",
     type: "TypeScript",
-    version: "0.3.1",
     description:
       "Fetch and parse RSS, Atom and JSON feeds, discover subscriptions and work with OPML.",
     color: "#ffa563",
@@ -30,7 +31,6 @@ console.log(feed.title, feed.items.length)`,
     slug: "jsonapi-hono",
     name: "JSON:API Hono",
     type: "TypeScript",
-    version: "0.7.0",
     description:
       "Serve JSON:API responses and error documents from Hono, and read them with a small fetch client.",
     color: "#bf99ff",
@@ -62,7 +62,6 @@ try {
     slug: "jsonapi-kotlin",
     name: "JSON:API Kotlin",
     type: "Kotlin",
-    version: "0.4.0",
     description:
       "Consume JSON:API resources in Kotlin Multiplatform apps with Ktor.",
     color: "#68d7f9",
@@ -71,7 +70,7 @@ try {
     intro:
       "Apply the Kotlin serialization plugin, add Maven Central to your repositories and put these dependencies in your JVM module’s build.gradle.kts. Then describe a resource and read it.",
     code: `dependencies {
-    implementation("com.8beets:jsonapi:0.4.0")
+    implementation("com.8beets:jsonapi:${releases["jsonapi-kotlin"].version}")
     implementation("io.ktor:ktor-client-okhttp:3.6.2")
 }
 
@@ -94,7 +93,6 @@ suspend fun main() {
     slug: "better-auth-sign-in",
     name: "Better Auth Sign-In",
     type: "TypeScript",
-    version: "1.2.0",
     description:
       "Add passwordless sign-in with email links, Google and optional invitations.",
     color: "#ff87b3",
@@ -102,7 +100,7 @@ suspend fun main() {
     guide: "Send a passwordless sign-in link",
     intro:
       "Install the versioned release directly from GitHub, since the package is not on npm. Save the example as sign-in.mjs and run it with Node.js. It keeps users in memory and prints the email instead of sending it.",
-    code: `npm install https://github.com/8beets/better-auth-sign-in/releases/download/v1.2.0/8beets-better-auth-sign-in-1.2.0.tgz
+    code: `npm install https://github.com/8beets/better-auth-sign-in/releases/download/v${releases["better-auth-sign-in"].version}/8beets-better-auth-sign-in-${releases["better-auth-sign-in"].version}.tgz
 
 import { memoryAdapter } from "better-auth/adapters/memory"
 import { createSignIn } from "@8beets/better-auth-sign-in"
@@ -129,7 +127,6 @@ console.log(response.status)`,
     slug: "quality-report-action",
     name: "Quality Report",
     type: "GitHub Action",
-    version: "1.5.0",
     description:
       "Turn test and coverage reports into a job summary with optional quality checks.",
     color: "#7ce2ab",
@@ -158,14 +155,12 @@ console.log(response.status)`,
     slug: "release-action",
     name: "Release Action",
     type: "GitHub Action",
-    version: "1.1.0",
     description:
       "Create GitHub releases from Conventional Commits and optionally publish to npm.",
     color: "#f2d074",
     icon: "M3 3H12L22 13L13 22L3 12ZM8 8H8.1",
     guide: "Automate a GitHub release",
-    intro:
-      "Save the first block as .github/workflows/release.yml. The second one is a separate workflow that checks pull request titles, which matter when you squash. Both pin the action to the commit of v1.1.0.",
+    intro: `Save the first block as .github/workflows/release.yml. The second one is a separate workflow that checks pull request titles, which matter when you squash. Both pin the action to the commit of v${releases["release-action"].version}.`,
     code: `name: Release
 on:
   push:
@@ -184,7 +179,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: 8beets/release-action@82d7f757115fc3b6bfd0da785c8bda0ba9bb7a0e # v1.1.0
+      - uses: 8beets/release-action@${releases["release-action"].commit} # v${releases["release-action"].version}
 
 name: PR title
 on:
@@ -195,7 +190,7 @@ jobs:
   title:
     runs-on: ubuntu-latest
     steps:
-      - uses: 8beets/release-action/pr-title@82d7f757115fc3b6bfd0da785c8bda0ba9bb7a0e # v1.1.0`,
+      - uses: 8beets/release-action/pr-title@${releases["release-action"].commit} # v${releases["release-action"].version}`,
     outcome:
       "Use a test repository first. Push a feat: commit and check the new tag and release notes. Without an earlier v* tag, the first release is 1.0.0. To publish to npm as well, set npm-publish to true and follow the linked trusted publishing setup.",
   },
@@ -250,6 +245,7 @@ const filters = {
   Apps: (p) => p.type === "App",
   Contributions: (p) => p.type === "Contribution",
 };
+const version = (p) => releases[p.slug]?.version;
 const repository = (p) => `https://github.com/${p.owner ?? "8beets"}/${p.slug}`;
 const link = (href, text) => `<a href="${href}">${text} ↗</a>`;
 function draw(c) {
@@ -345,10 +341,10 @@ function render() {
   if (p) {
     const links = [
       link(`${repository(p)}#readme`, "Full documentation on GitHub"),
-      p.version &&
+      version(p) &&
         link(
-          `${repository(p)}/releases/tag/v${p.version}`,
-          `Release notes for v${p.version}`,
+          `${repository(p)}/releases/tag/v${version(p)}`,
+          `Release notes for v${version(p)}`,
         ),
       p.site && link(p.site, "Try it online"),
     ].filter(Boolean);
@@ -385,7 +381,7 @@ function render() {
           .filter(matches)
           .map(
             (p) =>
-              `<a class="card" style="--ink:${p.color}" href="#${p.slug}"><div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.icon}"/></svg>→</div><h3>${guides ? p.guide : p.name}</h3><p>${p.description}</p><span>● ${guides ? p.name : [p.type, p.version && `v${p.version}`, p.owner && `by ${p.owner}`].filter(Boolean).join(" · ")}</span></a>`,
+              `<a class="card" style="--ink:${p.color}" href="#${p.slug}"><div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.icon}"/></svg>→</div><h3>${guides ? p.guide : p.name}</h3><p>${p.description}</p><span>● ${guides ? p.name : [p.type, version(p) && `v${version(p)}`, p.owner && `by ${p.owner}`].filter(Boolean).join(" · ")}</span></a>`,
           )
           .join("");
       };

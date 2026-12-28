@@ -1,0 +1,26 @@
+{
+  "feedkit": {
+    "version": "0.3.1",
+    "commit": "54dec8455263b9030ad348729b01bd1903fda174"
+  },
+  "jsonapi-hono": {
+    "version": "0.7.0",
+    "commit": "e0a49a1a1ed69cfe5bc4678b0cf1bc69b9047ba1"
+  },
+  "jsonapi-kotlin": {
+    "version": "0.4.0",
+    "commit": "5b6fb71c3a5270e7e9bc1c7322d6d211db5715d8"
+  },
+  "better-auth-sign-in": {
+    "version": "1.2.0",
+    "commit": "1c78a193111b347c05e7eef43b7061d3e96523d2"
+  },
+  "quality-report-action": {
+    "version": "1.5.0",
+    "commit": "759577264249009ae77aa0714634196046e2160e"
+  },
+  "release-action": {
+    "version": "1.1.0",
+    "commit": "82d7f757115fc3b6bfd0da785c8bda0ba9bb7a0e"
+  }
+}
