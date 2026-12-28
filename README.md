@@ -9,7 +9,7 @@ See the [guide maintenance skill](.agents/skills/update-showcase/SKILL.md) to up
 
 ## Versions
 
-The [Update versions](.github/workflows/versions.yml) workflow checks the latest GitHub releases every three hours.
+The [Update versions](.github/workflows/versions.yml) workflow checks the latest GitHub releases once a day.
 When one is new, it updates `src/releases.json`, runs the build and tests, and commits to main, which deploys the site.
 Run it from the Actions tab to update right away, or run `node scripts/update-releases.js` locally.
 It does not rewrite guides, so review the examples after a breaking release.
