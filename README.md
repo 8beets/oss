@@ -1,6 +1,6 @@
 # 8beets open source
 
-[oss.8beets.com](https://oss.8beets.com) showcases 8beets libraries and GitHub Actions.
+[oss.8beets.com](https://oss.8beets.com) showcases 8beets libraries, GitHub Actions and apps, and projects 8beets contributes to.
 
 ## Develop
 
