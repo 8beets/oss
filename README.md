@@ -7,6 +7,14 @@
 Use the Node version in .nvmrc. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:8765.
 See the [guide maintenance skill](.agents/skills/update-showcase/SKILL.md) to update the catalog.
 
+## Versions
+
+The [Update versions](.github/workflows/versions.yml) workflow checks the latest GitHub releases once a day.
+When one is new, it updates `src/releases.json`, runs the build and tests, and commits to main, which deploys the site.
+Run it from the Actions tab to update right away, or run `node scripts/update-releases.js` locally.
+It does not rewrite guides, so review the examples after a breaking release.
+GitHub pauses scheduled workflows after 60 days without commits. Enable it again from the Actions tab.
+
 ## Verify
 
 Run `npx playwright install chromium` once or set CHROMIUM_PATH to an installed executable.

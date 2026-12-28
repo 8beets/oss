@@ -24,6 +24,7 @@ test("filter projects and open every guide", async ({ page }) => {
     await expect(
       page.getByRole("link", { name: "Full documentation on GitHub" }),
     ).toHaveAttribute("href", `https://github.com/${owner}/${slug}#readme`);
+    await expect(page.locator("article")).not.toContainText("undefined");
     for (const button of await page.locator("article button").all()) {
       await button.click();
       await expect(button).toHaveText("Copied");
