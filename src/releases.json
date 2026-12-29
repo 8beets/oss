@@ -16,8 +16,8 @@
     "commit": "1c78a193111b347c05e7eef43b7061d3e96523d2"
   },
   "quality-report-action": {
-    "version": "1.5.0",
-    "commit": "759577264249009ae77aa0714634196046e2160e"
+    "version": "1.6.0",
+    "commit": "63a074d1614ce77d5a85d45608f62eb9d39f7630"
   },
   "release-action": {
     "version": "1.1.0",
