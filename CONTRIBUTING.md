@@ -16,9 +16,9 @@ Open http://127.0.0.1:8765. Local development works without Cloudflare credentia
 
 ## Update a guide
 
-Edit the project list in [src/main.js](src/main.js). Keep the repository slug stable so existing links still work. Check commands against the upstream README and published release, and link to that release in your pull request. Include an expected result that readers can verify.
+Edit the project list in [src/sites/oss.js](src/sites/oss.js). Keep the repository slug stable so existing links still work. Check commands against the upstream README and published release, and link to that release in your pull request. Include an expected result that readers can verify.
 
-When adding a project, update the filter counts in [showcase.spec.js](showcase.spec.js). See the [guide checklist](.agents/skills/update-showcase/SKILL.md) for the full process.
+When adding a project, update the filter counts in [oss.spec.js](oss.spec.js). See the [guide checklist](.agents/skills/update-showcase/SKILL.md) for the full process.
 
 ## Submit a change
 

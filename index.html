@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  style="--accent: %accent%; --soft: %soft%; --hero: %hero%; --columns: %columns%"
+>
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>8beets · Open source</title>
+  <title>8beets · %title%</title>
+  <meta name="description" content="%intro%" />
   <style>
     * {
       box-sizing: border-box;
@@ -65,7 +69,7 @@
     section {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(115deg, #16141b, #211423);
+      background: linear-gradient(115deg, #16141b, var(--hero));
     }
     section main {
       position: relative;
@@ -94,14 +98,14 @@
     em,
     .active,
     article a {
-      color: #ff709d;
+      color: var(--accent);
       font-style: normal;
     }
     small,
     span {
       font: bold 12px monospace;
       letter-spacing: 1.6px;
-      color: #ff83ac;
+      color: var(--soft);
     }
     p {
       line-height: 1.6;
@@ -133,7 +137,7 @@
     }
     #grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(var(--columns), 1fr);
       gap: 16px;
     }
     .card,
@@ -189,6 +193,15 @@
     article h2 {
       font-size: 36px;
     }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.6;
+      color: #b9b8c5;
+    }
+    li + li {
+      margin-top: 8px;
+    }
     pre {
       background: #101014;
       overflow: auto;
@@ -219,7 +232,11 @@
       aside {
         gap: 10px;
       }
+      nav {
+        gap: 8px;
+      }
       nav a {
+        white-space: nowrap;
         font-size: 13px;
       }
       aside {
@@ -256,13 +273,12 @@
     <nav>
       <a href="#projects"
         ><canvas id="logo" width="32" height="32"></canvas>8beets</a
-      ><a href="#projects">Projects</a><a href="#guides">Guides</a
-      ><a href="https://github.com/8beets">GitHub ↗</a>
+      ><a href="#projects">Projects</a>%nav%<a href="https://github.com/8beets">GitHub ↗</a>
     </nav>
   </header>
   <div id="page"></div>
   <footer>
-    8beets open source<a href="https://github.com/8beets">GitHub ↗</a>
+    %footer%<a href="https://github.com/8beets">GitHub ↗</a>
   </footer>
   <script type="module" src="/src/main.js"></script>
 </html>

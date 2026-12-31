@@ -5,7 +5,7 @@
   "scripts": {
     "prepare": "node .githooks/install.mjs",
     "dev": "cf dev",
-    "build": "cf build",
+    "build": "cf build && cf build --mode projects",
     "deploy": "cf deploy",
     "preview": "cf previews deploy",
     "test": "playwright test"
