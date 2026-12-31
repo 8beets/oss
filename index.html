@@ -97,7 +97,8 @@
     }
     em,
     .active,
-    article a {
+    article a,
+    #about a {
       color: var(--accent);
       font-style: normal;
     }
@@ -178,6 +179,18 @@
       margin-top: 24px;
       letter-spacing: 0;
       color: var(--ink);
+    }
+    #about {
+      display: block;
+      width: min(1120px, 90%);
+      margin: 60px auto 0;
+    }
+    #about h2 {
+      margin: 12px 0;
+    }
+    #about p {
+      max-width: 680px;
+      margin-bottom: 16px;
     }
     footer {
       margin-top: 60px;
@@ -277,6 +290,16 @@
     </nav>
   </header>
   <div id="page"></div>
+  <aside id="about">
+    <small>ABOUT</small>
+    <h2>Andrea De Pirro</h2>
+    <p>
+      Engineering Manager at Postman, leading the Postman API team. I focus on
+      the intersection of scalable infrastructure and AI-native development,
+      driving API Design-First principles and robust governance.
+    </p>
+    <a href="https://8beets.com">More at 8beets.com ↗</a>
+  </aside>
   <footer>
     %footer%<a href="https://github.com/8beets">GitHub ↗</a>
   </footer>
