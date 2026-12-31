@@ -45,6 +45,14 @@ test("open every project", async ({ page }) => {
     await page.getByText("← All projects").click();
     await expect(cards).toHaveCount(4);
   }
+  await page.goto("/#simroma");
+  for (const [name, url] of [
+    ["SimBarna", "https://simbarna.com"],
+    ["theletterf", "https://github.com/theletterf"],
+  ])
+    await expect(
+      page.getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", url);
   // This site has no guides, so an old or mistyped address shows the list.
   await page.goto("/#guides");
   await expect(cards).toHaveCount(4);

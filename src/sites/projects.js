@@ -61,7 +61,7 @@ const projects = [
       "Runs on Annamo, the open source engine behind SimBarna, the original game set in Barcelona.",
     ],
     outcome:
-      "Annamo and SimBarna are by theletterf. SimRoma is independent and not affiliated with the city or its transport operators.",
+      'Annamo and <a href="https://simbarna.com">SimBarna</a> are by <a href="https://github.com/theletterf">theletterf</a>. SimRoma is independent and not affiliated with the city or its transport operators.',
   },
   {
     slug: "storylined",
