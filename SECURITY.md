@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers the current production version of [oss.8beets.com](https://oss.8beets.com), its source and its deployment workflows. For a vulnerability in a featured library or action, follow that project's security policy.
+This policy covers the current production versions of [oss.8beets.com](https://oss.8beets.com) and [projects.8beets.com](https://projects.8beets.com), their source and its deployment workflows. For a vulnerability in a featured library or action, follow that project's security policy.
 
 ## Report a vulnerability
 
