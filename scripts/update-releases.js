@@ -2,7 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const file = new URL("../src/releases.json", import.meta.url);
-const headers = { "User-Agent": "8beets-oss" };
+const headers = { "User-Agent": "8beets-showcase" };
 if (process.env.GITHUB_TOKEN)
   headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
