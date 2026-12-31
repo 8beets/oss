@@ -4,6 +4,9 @@ test("filter projects and open every guide", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "More at 8beets.com" }),
+  ).toHaveAttribute("href", "https://8beets.com");
   const cards = page.locator(".card");
   for (const [name, count] of [
     ["All", 8],

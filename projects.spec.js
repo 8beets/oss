@@ -20,6 +20,9 @@ test("open every project", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Open source" }),
   ).toHaveAttribute("href", "https://oss.8beets.com");
+  await expect(
+    page.getByRole("link", { name: "More at 8beets.com" }),
+  ).toHaveAttribute("href", "https://8beets.com");
   const cards = page.locator(".card");
   await expect(cards).toHaveCount(4);
   for (const [slug, url] of Object.entries(sites)) {
